@@ -1,7 +1,45 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Password Generator</title>
-<style>body{font-family:system-ui;display:grid;place-items:center;min-height:100vh;margin:0;background:#111827;color:#fff}.card{background:#1f2937;padding:2rem;border-radius:16px;width:min(92vw,420px);text-align:center}button{background:#f59e0b;border:0;padding:.7rem 1.2rem;border-radius:8px;cursor:pointer}#out{font-size:1.2rem;word-break:break-all;background:#111827;padding:1rem;border-radius:8px}</style></head>
-<body><main class="card"><h1>Password Generator</h1><p id="out">Click generate</p>
-<label>Length <input type="range" id="len" min="8" max="32" value="16" oninput="lv.textContent=this.value"> <span id="lv">16</span></label><br><br>
-<button onclick="gen()">Generate</button> <button onclick="navigator.clipboard.writeText(out.textContent);this.textContent='Copied!'">Copy</button></main>
-<script>function gen(){const chars='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*';
-out.textContent=Array.from({length:+len.value},()=>chars[Math.floor(Math.random()*chars.length)]).join('');}</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Password Generator — Sohaib bin Naseer</title>
+<meta name="description" content="Generate strong passwords in your browser with crypto.getRandomValues. Nothing is stored or sent anywhere.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="card">
+  <p class="eyebrow">Security tool</p>
+  <h1>Password<br>Generator</h1>
+  <p class="sub">Generated locally with <code>crypto.getRandomValues</code> — never stored, never sent anywhere.</p>
+
+  <div class="output-row">
+    <output id="output" aria-live="polite">Press generate</output>
+    <button id="copy" type="button" disabled>Copy</button>
+  </div>
+
+  <div class="strength" aria-hidden="true"><span id="strength-bar"></span></div>
+  <p class="strength-text"><span id="strength-label">—</span> <span id="entropy"></span></p>
+
+  <label class="length-row" for="length">
+    <span>Length</span>
+    <input type="range" id="length" min="8" max="64" value="16">
+    <input type="number" id="length-number" min="8" max="64" value="16" aria-label="Length in characters">
+  </label>
+
+  <fieldset>
+    <legend>Include</legend>
+    <label><input type="checkbox" id="lowercase" checked> Lowercase <span class="hint">a–z</span></label>
+    <label><input type="checkbox" id="uppercase" checked> Uppercase <span class="hint">A–Z</span></label>
+    <label><input type="checkbox" id="digits" checked> Digits <span class="hint">0–9</span></label>
+    <label><input type="checkbox" id="symbols" checked> Symbols <span class="hint">!@#$…</span></label>
+    <label><input type="checkbox" id="excludeAmbiguous"> Exclude look-alikes <span class="hint">l 1 I O 0</span></label>
+  </fieldset>
+
+  <p id="error" class="error" role="alert" hidden></p>
+  <button id="generate" class="primary" type="button">Generate password</button>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
